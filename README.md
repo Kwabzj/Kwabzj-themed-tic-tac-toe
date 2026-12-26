@@ -11,6 +11,7 @@ The same game is made three times, in Python, for the web and in Unity.
 - Three in a row, column or diagonal wins. A full board with no winner is a draw.
 - A taken square cannot be chosen, and no moves are allowed after a win.
 - You can play with two people or against a computer that picks random squares.
+- The Python version also has an unbeatable computer.
 
 ## Python version
 
@@ -24,6 +25,7 @@ Run the tests:
 
 ```
 python python\tests\test_board.py
+python python\tests\test_ai.py
 ```
 
 ## Web version
@@ -49,6 +51,7 @@ It is saved in `unity/Build`.
 
 | Folder | What it holds |
 | --- | --- |
-| `python/` | `board.py` (rules), `main.py` (the game), `tests/` |
+| `python/` | `board.py` (rules), `ai.py` (computer player), `main.py` (the game), `tests/` |
+| `docs/` | How the rules and the computer player work |
 | `web/` | `index.html` (page), `style.css` (look), `script.js` (rules and game) |
 | `unity/TicTacToe/Assets/` | `Scripts/` (rules and game), `Editor/` (tests and build), `Resources/` (pictures) |

@@ -1,11 +1,18 @@
-import random
+import os
+import sys
 
+from ai import best_move, random_move
 from board import Board
+
+NAMES = {"X": "Gold Star", "O": "Cocoa Pod"}
+
+# The codes around each picture set its colour: gold for X, brown for O.
+PICTURES = {"X": "\033[93m★\033[0m", "O": "\033[33m●\033[0m"}
 
 
 def show(board):
     """Print the board. Empty squares show their number (1-9)."""
-    squares = [c if c != " " else str(i + 1) for i, c in enumerate(board.cells)]
+    squares = [PICTURES.get(c, str(i + 1)) for i, c in enumerate(board.cells)]
     print()
     for row in range(0, 9, 3):
         print(" " + " | ".join(squares[row:row + 3]))
@@ -26,33 +33,33 @@ def ask_choice(question, choices):
 def human_move(board, player):
     """Keep asking until the player makes a valid move."""
     while True:
-        answer = ask_choice(f"Player {player}, choose a square (1-9): ", list("123456789"))
+        answer = ask_choice(f"{NAMES[player]} {PICTURES[player]}, choose a square (1-9): ", list("123456789"))
         if board.make_move(int(answer) - 1, player):
             return
         print("That square is taken. Try another.")
 
 
-def computer_move(board, player):
-    """Pick any empty square at random."""
-    position = random.choice(board.available_moves())
+def computer_move(board, player, unbeatable):
+    """Let the computer choose a square."""
+    position = best_move(board, player) if unbeatable else random_move(board)
     board.make_move(position, player)
-    print(f"Computer ({player}) chose square {position + 1}.")
+    print(f"Computer ({NAMES[player]}) chose square {position + 1}.")
 
 
-def play_game(board, against_computer):
-    """Play one full game. X always goes first."""
+def play_game(board, mode):
+    """Play one full game. X (Gold Star) always goes first."""
     board.reset()
     player = "X"
     show(board)
     while True:
-        if against_computer and player == "O":
-            computer_move(board, player)
+        if mode != "1" and player == "O":
+            computer_move(board, player, unbeatable=(mode == "3"))
         else:
             human_move(board, player)
         show(board)
 
         if board.winner():
-            print(f"{player} wins!")
+            print(f"{NAMES[player]} wins!")
             return
         if board.is_draw():
             print("It's a draw!")
@@ -61,11 +68,15 @@ def play_game(board, against_computer):
 
 
 def main():
-    print("THEMED TIC-TAC-TOE")
+    os.system("")  # turns on colours in older Windows terminals
+    sys.stdout.reconfigure(encoding="utf-8")
+    print("GOLD COAST TIC-TAC-TOE")
+    print(f"Gold stars {PICTURES['X']} vs cocoa pods {PICTURES['O']}")
     board = Board()
     while True:
-        mode = ask_choice("1 = two players, 2 = against the computer: ", ["1", "2"])
-        play_game(board, against_computer=(mode == "2"))
+        print("1 = two players, 2 = easy computer, 3 = unbeatable computer")
+        mode = ask_choice("Choose a mode: ", ["1", "2", "3"])
+        play_game(board, mode)
         if ask_choice("Play again? (y/n): ", ["y", "n"]) == "n":
             print("Thanks for playing!")
             return
