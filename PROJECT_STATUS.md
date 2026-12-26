@@ -16,4 +16,4 @@ Last updated: 26 December 2026. Deadline: 27 December 2026.
 
 ## Left to do
 
-- Open the finished Windows game and play one full round.
+Nothing. All required features are finished and tested.
