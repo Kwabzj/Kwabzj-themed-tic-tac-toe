@@ -7,7 +7,7 @@ from board import Board
 NAMES = {"X": "Gold Star", "O": "Cocoa Pod"}
 
 # The codes around each picture set its colour: gold for X, brown for O.
-PICTURES = {"X": "\033[93m★\033[0m", "O": "\033[33m●\033[0m"}
+PICTURES = {"X": "\033[38;2;242;183;5m★\033[0m", "O": "\033[38;2;200;100;43m●\033[0m"}
 
 
 def show(board):
